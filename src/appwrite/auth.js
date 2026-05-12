@@ -5,47 +5,47 @@ export class AuthService {
     client = new Client();
     account;
 
- constructor(){
-    this.client
-        .setEndpoint(conf.appwriteUrl) 
-        .setProject(conf.projectId);  
+    constructor(){
+        this.client
+            .setEndpoint(conf.appwriteUrl) 
+            .setProject(conf.projectId);  
+            
+        this.account = new Account(this.client);
+
+    }
+    async createAccount(email, password,name){
+    
+        try{
+            const user = await this.account.create({
+                userId: ID.unique(), 
+                email:email, 
+                password:password,
+                name:name
+            });
+            if(user){
+            return this.login(email, password);
+            }else{
+                return user;            //if user is not created, return the user object which will be null
+            }
         
-    this.account = new Account(this.client);
 
- }
- async createAccount(email, password,name){
-   
-    try{
-        const user = await this.account.create({
-            userId: ID.unique(), 
-            email:email, 
-            password:password,
-            name:name
-        });
-        if(user){
-           return this.login(email, password);
-        }else{
-            return user;            //if user is not created, return the user object which will be null
+        }catch(err){
+            throw err;
         }
-      
 
-    }catch(err){
-        throw err;
     }
-
- }
- async login(email, password){
-    try{
-        const result = await this.account.createEmailPasswordSession({
-        email: email,
-        password: password
-    });
-    return result;
-    }catch(err){
-        throw err;
+    async login(email, password){
+        try{
+            const result = await this.account.createEmailPasswordSession({
+            email: email,
+            password: password
+        });
+        return result;
+        }catch(err){
+            throw err;
+        }
+        return null;
     }
-    return null;
- }
     async logout(){
         try{
             await this.account.deleteSessions('current');
