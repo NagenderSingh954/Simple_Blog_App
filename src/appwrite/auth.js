@@ -57,11 +57,12 @@ export class AuthService {
         try{
             return await this.account.get();
         }catch(err){
-            throw err;
+           console.log('authService getCurrentUser error',err)
         }
         return null;        //if there is an error, return null work like if else
     }
 }
+const authService=new AuthService();
 
 
-export default authService=new AuthService();
+export default authService;
