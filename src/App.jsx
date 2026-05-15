@@ -3,8 +3,11 @@ import './App.css'
 import { Provider, useDispatch } from 'react-redux';
 import  authService  from './appwrite/auth';
 import { login, logout } from './store/authSlice';
+import {Footer, Navbar} from './component/index';
+import Input from './component/Input';
 function App() {
   // console.log(import.meta.env.VITE_PROJECT_ID) //ACCESING ENV VARIABLES WITH VITE
+  // const [userData,setUserData] = useState("");
   const [loading,setLoading] = useState(false);
   const dispatch = useDispatch();
   useEffect(()=>{
@@ -21,7 +24,11 @@ function App() {
     })
   },[])
   return !loading ?(
-  <div> <h1>hgsdhf</h1>
+  <div> 
+    <Navbar/>
+    <Footer/>
+    <Input label='Your Name' placeholder='Enter your name' className='my-4' /*value={userData} onChange={(e) => setUserData(e.target.value)} *//>
+  
   </div>
 
   ):null;

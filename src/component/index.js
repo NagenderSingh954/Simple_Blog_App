@@ -1,2 +1,4 @@
 import Navbar from "./header/Navbar";
-export {Navbar}
+import Footer from "./footer/Footer";
+import Logo from "./Logo";   
+export {Navbar, Footer, Logo}
