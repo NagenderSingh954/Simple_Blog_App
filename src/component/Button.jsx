@@ -10,7 +10,7 @@ function Button({
 
 }) {
   return (
-    <button className={`${className} ${bgColor} ${textColor} px-6 py-3 rounded-md`}{...props}>
+    <button className={`${className} ${bgColor} ${textColor} px-6 py-2 rounded-md`}{...props}>
       {children}
     </button> 
   )

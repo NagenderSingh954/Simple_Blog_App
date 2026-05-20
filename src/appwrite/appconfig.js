@@ -127,7 +127,7 @@ export class Service{
     }
      getFilePreview(fileId){
         try{
-            return this.Storage.getFilePreview({
+            return this.bucket.getFilePreview({
                  bucketId: conf.bucketId,
                  fileId: fileId
             })
@@ -137,5 +137,5 @@ export class Service{
     }
 
 }
-
-export default service=new Service();
+const appwriteService = new Service();
+export default appwriteService
