@@ -1,6 +1,6 @@
-import React, { use } from 'react'
+import React, { useState,useEffect } from 'react'
 import { useSelector } from 'react-redux'
-import { Navigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 function Protected({ children, authentication = true }) {
     const navigator = useNavigate();
     const authStatus = useSelector((state) => state.auth.status);  // we can only use the authStatus 

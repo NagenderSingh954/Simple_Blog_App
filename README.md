@@ -1,16 +1,113 @@
-# React + Vite
+# Blog App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern full-stack blogging platform built with React and Appwrite.  
+Users can create, edit, delete, and manage blog posts with secure authentication and a clean responsive UI.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+- 🔐 User Authentication (Login / Signup / Logout)
+- ✍️ Create Blog Posts
+- 📝 Edit Existing Posts
+- 🗑️ Delete Posts
+- 📄 View All Posts
+- 🖼️ Image Upload Support
+- 🔒 Protected Routes
+- ⚡ State Management with Redux
+- 🎨 Responsive UI using Tailwind CSS
+- 🧠 Rich Text Editor using TinyMCE
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Frontend
+- React
+- Redux Toolkit
+- React Router DOM
+- Tailwind CSS
+
+### Backend & Services
+- Appwrite Authentication
+- Appwrite Database
+- Appwrite Storage
+
+### Editor
+- TinyMCE Rich Text Editor
+
+---
+
+## 📂 Project Setup
+
+
+Install dependencies:
+
+
+npm install
+
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file in the root directory and add the following variables:
+
+```env
+VITE_APPWRITE_URL=
+VITE_APPWRITE_PROJECT_ID=
+VITE_APPWRITE_DATABASE_ID=
+VITE_APPWRITE_COLLECTION_ID=
+VITE_APPWRITE_BUCKET_ID=
+```
+
+---
+
+## 🧩 Appwrite Services Used
+
+- Authentication
+- Database
+- Storage
+
+---
+
+
+## 🌐 Deployment
+
+Frontend deployment can be done easily using:
+
+- Vercel
+- Netlify
+
+---
+
+
+
+## 🙌 Learning Outcomes
+
+This project helped in understanding:
+
+- Authentication flow with Appwrite
+- CRUD operations
+- Redux state management
+- Protected routing
+- File uploads and storage handling
+- Rich text editor integration
+
+---
+
+## 📜 License
+
+This project is open source and available under the MIT License.
+
+---
+
+## 👨‍💻 Author
+
+Made with ❤️ using React and Appwrite.

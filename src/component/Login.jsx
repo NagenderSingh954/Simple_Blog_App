@@ -5,6 +5,7 @@ import {Link, useNavigate} from 'react-router-dom'
 import authService from '../appwrite/auth'
 import { useDispatch } from 'react-redux'
 import { Button, Input, Logo} from './index'
+import { shownoti } from '../store/notificationslice'
 
 
 function Login() {
@@ -13,19 +14,20 @@ function Login() {
     const [error,setError] = useState("");
     const dispatch = useDispatch();
     const login=async (data)=>{
-        console.log(data);
+        // console.log(data);
         setError("");
         try{
             const session =await authService.login(data.email, data.password)
             if(session){
                 const userdata = await authService.getCurrentUser();
-
+                // console.log("userdata",userdata)
                if(userdata){
                     dispatch(storelogin({userData:userdata}));
                     navigate('/')
                 }
                   
             }
+            dispatch(shownoti("login Successfully"))
         }catch(err){
             setError(err.message);
         }
@@ -54,7 +56,8 @@ function Login() {
                         })}/>
                 </div>
                 <div>
-                    <Input label='Password' type='password' placeholder='Enter your password' className='my-4' {...register('password',{
+                    <Input label='Password' type='password' placeholder='Enter your password' className='my-4'
+                     {...register('password',{
                         required:true,
                     })}/>
                      

@@ -7,6 +7,10 @@ import {Button, Footer, Navbar,Login,Signup} from './component/index';
 import Input from './component/Input';
 import Select from './component/Select';
 import Postcart from './component/Postcart';
+import Logout from './component/Logout';
+import Postform from './component/post-form/Postform';
+import { Outlet } from 'react-router';
+import Sidebar from './component/Sidebar';
 function App() {
   // console.log(import.meta.env.VITE_PROJECT_ID) //ACCESING ENV VARIABLES WITH VITE
   // const [userData,setUserData] = useState("");
@@ -26,14 +30,12 @@ function App() {
     })
   },[])
   return !loading ?(
-  <div> 
+  <div className='min-h-screen flex flex-col'> 
     <Navbar/>
-    
-    <Input label='Your Name' placeholder='Enter your name' className='my-4' /*value={userData} onChange={(e) => setUserData(e.target.value)} *//>
-    <Select label='Select your country' options={['INDIA', 'USA', 'UK']} className='my-4'/>
-    <Button onClick={()=>alert('Button Clicked')} className='hover:bg-blue-600'>Click Me</Button>
-    <Login/>
-    <Signup/>
+    <Sidebar/>
+   
+    <Outlet/>
+
     <Footer/>
   
   </div>

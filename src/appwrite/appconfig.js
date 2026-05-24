@@ -10,10 +10,11 @@ export class Service{
         this.client.setEndpoint(conf.appwriteUrl) 
         .setProject(conf.projectId);
         // this.tablesDB = new TablesDB(this.client);
-        this.tablesDB = new Databases(this.client);
+        this.tablesDB = new TablesDB(this.client);
         this.bucket = new Storage(this.client);
     }
-   async createPost(databaseId, collectionId,slug,title, content,featuredImage,status,userId){
+   async createPost({ slug, title, content, featuredImage, status, userId,userName }){
+    
         try{
             return await this.tablesDB.createRow({
                 databaseId: conf.databaseId,
@@ -24,7 +25,8 @@ export class Service{
                         "content":content,
                         "featuredImage":featuredImage,
                         "status":status,
-                        "userId":userId   
+                        "userid":userId,
+                        "username":userName  
                     }
                     // data:{                  //this was the same as the below but now sql is being used so we have to pass the   
                     //                                   data in the form of key value pair
@@ -103,11 +105,12 @@ export class Service{
    //file upload and delete functions
     async uploadFile(file){
         try{
-            await this.bucket.createFile({
+           return await this.bucket.createFile({
                 bucketId: conf.bucketId,
                 fileId: ID.unique(),
                 file: file
             });
+           
         }catch(err){
             console.log("Appwrite error :: uploadFile :: error", err);
             return false;
@@ -125,16 +128,26 @@ export class Service{
             return false;
         }
     }
-     getFilePreview(fileId){
-        try{
-            return this.bucket.getFilePreview({
-                 bucketId: conf.bucketId,
-                 fileId: fileId
-            })
-        }catch(err){
-            console.log("Appwrite error :: getFilePreview ::error", err);
+        getFilePreview(fileId){
+            try{
+                return this.bucket.getFilePreview({
+                    bucketId: conf.bucketId,
+                    fileId: fileId
+                })
+            }catch(err){
+                console.log("Appwrite error :: getFilePreview ::error", err);
+            }
         }
-    }
+        gettingFileView(fileId){
+            try{
+                return this.bucket.getFileView({
+                    bucketId: conf.bucketId,
+                    fileId: fileId
+                })
+            }catch(err){
+                console.log("Appwrite error :: gettingFileView ::error", err);
+            }
+        }
 
 }
 const appwriteService = new Service();

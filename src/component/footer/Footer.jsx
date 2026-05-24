@@ -4,11 +4,12 @@ import { Link } from "react-router-dom";
 export default function Footer(){
     return(
         <>
-        <div className="flex justify-between px-15 items-center py-4 border-gray-200 border-y-2">
+        <div className=" "> 
+        <div className="flex justify-between px-15 items-center py-4 border-gray-200 border-y-2 flex-wrap  ">
             <div>
               <h3 className="text-4xl font-bold">Your <span className="text-orange-400">Logo</span></h3>
             </div>
-            <div className="space-x-15 flex"> 
+            <div className="space-x-15 flex flex-wrap"> 
                 <div> 
                     <h1 className="font-bold text-lg mt-6 mb-10">RESOURCES</h1>
                     <span className="my-5 text-gray-500 block "><Link to="/">Home</Link></span>
@@ -44,6 +45,7 @@ export default function Footer(){
                 <i className="fa-brands fa-twitter"></i>
 
             </div>
+        </div>
         </div>
         </>
     )

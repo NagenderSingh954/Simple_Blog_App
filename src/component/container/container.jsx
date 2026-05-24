@@ -2,7 +2,7 @@
 
 export function Container({children}){
     return(
-        <div className='container w-full max-w-7xl mx-auto px-4:'>
+        <div className='flex justify-center w-full max-w-7xl mx-auto px-4:'>
             {children}
         </div>
     )
